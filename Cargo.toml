@@ -1,0 +1,71 @@
+# Atlas — Cargo workspace root
+#
+# @decision adr:0003 — Rust + napi-rs MVP transition
+# @decision adr:0014 — Repo layout
+# @spec docs/specs/atlas-code-v0.1.md
+# @since 2026-05-19
+#
+# Members added incrementally as crates are scaffolded.
+# Full layout per ADR-0014: crates/{atlas-core, atlas-storage, atlas-lsp-bridge,
+# atlas-tree-sitter, atlas-code, atlas-code-mcp, atlas-indexer} + bindings/code-bindings.
+
+[workspace]
+resolver = "2"
+members = [
+]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.95"
+version = "0.0.1"
+publish = false
+authors = ["Aleksandr Ivannikov <dev@ivannikov.pro>"]
+repository = "https://github.com/ivannikov-pro/ai-visibility-tracker"
+license-file = "LICENSE"
+
+[workspace.dependencies]
+# Versions verified via `cargo search <name> | head -5` on 2026-05-20
+# (per .agents/rules/latest-stable-versions.md). rmcp additionally cross-checked
+# via Context7 (/websites/rs_rmcp_rmcp) for the 1.7 macro-based server API.
+# Anti-hallucination: floor versions only; lock during first stable build.
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.149"
+tokio = { version = "1.52.3", features = ["full"] }
+anyhow = "1"
+thiserror = "2"
+ulid = "1"
+
+# Atlas Code MCP server (ADR-0004 polyglot MCP, ADR-0006 tools surface).
+# rmcp = official Rust MCP SDK (cargo search: 1.7.0; Context7-verified 1.7 API).
+rmcp = { version = "1.7.0", features = ["server", "transport-io", "macros"] }
+schemars = "1.2.1"                     # JSON Schema for tool input shapes (rmcp Parameters)
+ignore = "0.4.25"                      # gitignore-aware directory walker (respects ignore lists)
+globset = "0.4.18"                     # glob pattern matching for `workspace_symbols` (transitive via `ignore`; pinned explicit). cargo search 2026-05-20: 0.4.18
+tracing = "0.1.44"                     # structured logging (stderr only — stdout is the JSON-RPC channel)
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+
+# Atlas Code tree-sitter fast path (ADR-0006 line 61 — find_symbol is tree-sitter, not LSP).
+# Versions verified `cargo search` 2026-05-20: tree-sitter 0.26.9, tree-sitter-typescript 0.23.2.
+# ABI: the grammar crate depends only on the ABI-stable `tree-sitter-language = "0.1"` shim
+# (dev-dep tree-sitter 0.24, tests only), and core 0.26.9 also uses `tree-sitter-language = "0.1"`
+# with `impl From<LanguageFn> for Language` (binding_rust/lib.rs:680) — so `LANGUAGE_TYPESCRIPT.into()`
+# bridges the two crates regardless of the core minor version. No ABI mismatch.
+tree-sitter = "0.26.9"                 # core incremental parser (Rust bindings)
+tree-sitter-typescript = "0.23.2"      # TypeScript + TSX grammars (LANGUAGE_TYPESCRIPT / LANGUAGE_TSX consts)
+
+# Atlas decision-graph engine (ADR-0021, ADR-0000 schema). YAML parser for the
+# `atlas:decision-graph` header blocks. NOTE: the original `serde_yaml` is
+# ARCHIVED/DEPRECATED by dtolnay (cargo search 2026-05-20: "0.9.34+deprecated").
+# `serde_yaml_ng` is the maintained drop-in continuation (same API surface, MIT,
+# acatton/serde-yaml-ng). cargo search + cargo info 2026-05-20: 0.10.0.
+serde_yaml_ng = "0.10.0"               # maintained YAML-for-Serde fork (deserializes header blocks)
+petgraph = "0.8.3"                      # DiGraph + toposort + cycle detection for the graph build (ADR-0021 step 2). cargo search 2026-05-20: 0.8.3
+blake3 = "1.8.5"                        # structural early-cutoff hash for the revision-propagator (ADR-0021 step 3, reuses ADR-0010 §3). cargo search 2026-05-20: 1.8.5
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }

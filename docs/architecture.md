@@ -72,7 +72,7 @@ Web-based AI-readiness audit + tracking tool. Open-source MIT, self-hostable via
 
 ## Deployment
 
-Single `docker-compose.yml` on studio-prod (Worldstream NL):
+Single `docker-compose.yml` on ivp-prod (Worldstream NL):
 
 ```yaml
 services:
@@ -203,4 +203,4 @@ We eat our own dogfood. **If we don't pass our own audit, we have no credibility
 
 ## Open questions
 
-See [strategy/products/ai-visibility-tracker.md § Open questions](../../strategy/products/ai-visibility-tracker.md#open-questions).
+Tracked in the private product brain (outside this OSS repository).

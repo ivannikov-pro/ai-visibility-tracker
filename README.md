@@ -90,6 +90,6 @@ MIT — see [LICENSE](./LICENSE).
 
 ## Built by
 
-[Aleksandr Ivannikov](https://github.com/an-ivannikov) / [IVANNIKOV.PRO](https://ivannikov.pro) — premium engineering studio for AI-era product teams.
+[Aleksandr Ivannikov](https://github.com/an-ivannikov) / [IVANNIKOV.PRO](https://ivannikov.pro) — premium engineering team for AI-era product teams.
 
 Need someone to actually run the audit and implement fixes? → [ivannikov.pro/services/ai-optimisation](https://ivannikov.pro/en/services/ai-optimisation)

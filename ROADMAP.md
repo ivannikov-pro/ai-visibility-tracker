@@ -5,7 +5,7 @@
 - [x] Subdomain reserved: `ai-visibility.ivannikov.pro`
 - [x] Local scaffold (this directory)
 - [ ] GitHub repo created (public, MIT, topics)
-- [ ] DNS A-record `ai-visibility.ivannikov.pro` → studio-prod
+- [ ] DNS A-record `ai-visibility.ivannikov.pro` → ivp-prod
 - [ ] "Coming soon" landing page on subdomain
 - [ ] Mention on `ivannikov.pro` homepage as "Free tool we're building"
 
@@ -37,7 +37,7 @@
 
 ## Phase 3: Deploy + go-live (end of Week 2)
 - [ ] GH Actions workflow → GHCR images
-- [ ] Docker Compose stack on studio-prod (Traefik label routes)
+- [ ] Docker Compose stack on ivp-prod (Traefik label routes)
 - [ ] TLS via Traefik Let's Encrypt
 - [ ] First public audit through hosted UI
 - [ ] Sync with `ai-readiness-audit` methodology version (v0.2)
@@ -62,7 +62,7 @@
   - Weekly automated tracking (BullMQ + Redis)
   - Telegram alerts (use existing bot infra)
   - Export PDF
-- [ ] Studio tier (3 sites, more prompts, white-label)
+- [ ] Pro tier (3 sites, more prompts, white-label)
 
 ## Phase 7: Launch + outreach (Week 7)
 - [ ] HN Show post: "Show HN: Open-source AI visibility tracker"

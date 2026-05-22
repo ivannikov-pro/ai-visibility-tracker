@@ -1,0 +1,36 @@
+{
+  "name": "ai-visibility-tracker",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Open-source AI visibility & readiness tracker. Headless engine + CLI.",
+  "license": "MIT",
+  "author": {
+    "name": "Aleksandr Ivannikov",
+    "email": "hi@ivannikov.pro",
+    "url": "https://ivannikov.pro"
+  },
+  "homepage": "https://ai-visibility.ivannikov.pro",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ivannikov-pro/ai-visibility-tracker.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ivannikov-pro/ai-visibility-tracker/issues"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "build": "pnpm -r build",
+    "dev": "pnpm -r --parallel dev",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "clean": "pnpm -r exec rm -rf dist node_modules .turbo"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "typescript": "^5.7.2"
+  }
+}

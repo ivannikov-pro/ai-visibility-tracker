@@ -1,0 +1,25 @@
+# AI crawler policy — we are eating our own dogfood.
+# This file scores well on our own A3 criterion.
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://ai-visibility.ivannikov.pro/sitemap.xml

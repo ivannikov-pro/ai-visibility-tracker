@@ -1,0 +1,40 @@
+{
+  "name": "@ivannikov-pro/avt",
+  "version": "0.0.1",
+  "description": "AI visibility & readiness CLI — audit any URL, get a structured report.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ivannikov-pro/ai-visibility-tracker.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/ivannikov-pro/ai-visibility-tracker/tree/main/packages/cli#readme",
+  "type": "module",
+  "bin": {
+    "avt": "./dist/bin.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "start": "node ./dist/bin.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ivannikov-pro/avt-engine": "workspace:*",
+    "kleur": "^4.1.5",
+    "sade": "^1.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.0"
+  }
+}

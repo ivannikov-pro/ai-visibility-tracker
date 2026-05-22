@@ -1,0 +1,15 @@
+# AI Visibility Tracker
+
+> Open-source AI visibility & readiness audit tool. Headless CLI today, hosted dashboard coming soon. MIT. Built to help sites be cited by ChatGPT, Claude, Perplexity, Google AI Overview.
+
+## Resources
+
+- [Project repo](https://github.com/ivannikov-pro/ai-visibility-tracker): source, install, docs
+- [CLI package](https://www.npmjs.com/package/@ivannikov-pro/avt): `npx @ivannikov-pro/avt audit <url>`
+- [Engine package](https://www.npmjs.com/package/@ivannikov-pro/avt-engine): TypeScript audit engine library
+- [Methodology](https://github.com/ivannikov-pro/ai-readiness-audit): 32-criterion AI-readiness framework (MIT)
+
+## Related
+
+- [Author site](https://ivannikov.pro): IVANNIKOV.PRO, AI-era engineering
+- [AI-optimisation service](https://ivannikov.pro/services/ai-optimisation): implementation engagements

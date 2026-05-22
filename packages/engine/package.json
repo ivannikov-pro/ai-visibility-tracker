@@ -1,0 +1,46 @@
+{
+  "name": "@ivannikov-pro/avt-engine",
+  "version": "0.0.1",
+  "description": "AI visibility & readiness audit engine — pure function from URL to audit result. Headless, no DB, no server.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ivannikov-pro/ai-visibility-tracker.git",
+    "directory": "packages/engine"
+  },
+  "homepage": "https://github.com/ivannikov-pro/ai-visibility-tracker/tree/main/packages/engine#readme",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./criteria": {
+      "types": "./dist/criteria/index.d.ts",
+      "import": "./dist/criteria/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.0"
+  }
+}
